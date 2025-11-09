@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashmi Athukorala - QA Engineer Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e9d5ff 50%, #f8fafc 100%);
+            color: #1e293b;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            animation: blob 7s infinite;
+        }
+        
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: #a855f7;
+            top: 10%;
+            left: 10%;
+        }
+        
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: #6366f1;
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #9333ea;
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #a855f7;
+            border-radius: 50%;
+            animation: float 10s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50% { transform: translateY(-30px); opacity: 0.7; }
+        }
+        
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 10px 40px rgba(168, 85, 247, 0.2);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(168, 85, 247, 0.8);
+        }
+        
+        .online-indicator {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .nav-link {
+            color: #475569 !important;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #7c3aed !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a855f7, #6366f1);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #9333ea, #6366f1);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 100px 0 60px;
+        }
+        
+        .badge-available {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            color: #7c3aed;
+            font-size: 14px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 20px 0;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7, #ec4899, #6366f1);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .rotating-role {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.15);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #9333ea, #6366f1);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+        }
+        
+        .btn-secondary-custom {
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+        }
+        
+        .btn-outline-custom {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+            color: #1e293b;
+        }
+        
+        /* Hero Image */
+        .hero-image-wrapper {
+            position: relative;
+           
+        }
+        
+        .hero-image {
+            width: 320px;
+            height: 320px;
+            background: linear-gradient(135deg, #9333ea, #6366f1, #581c87);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 700;
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.5);
+          
+            position: relative;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+        
+        .glow-1, .glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+            transition: opacity 0.5s ease;
+        }
+        
+        .glow-1 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            bottom: -20px;
+            right: -20px;
+        }
+        
+        .glow-2 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            top: -20px;
+            left: -20px;
+        }
+        
+        .hero-image:hover ~ .glow-1,
+        .hero-image:hover ~ .glow-2 {
+            opacity: 0.8;
+        }
+        
+        .orbit-container {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .orbit-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #a855f7;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform-origin: 0 200px;
+            animation: orbit 20s linear infinite;
+        }
+        
+        .orbit-dot-2 {
+            width: 8px;
+            height: 8px;
+            background: #6366f1;
+            animation: orbitReverse 15s linear infinite;
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+        
+        @keyframes orbitReverse {
+            from { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+            to { transform: rotate(-360deg) translateX(180px) rotate(360deg); }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #a855f7;
+            font-size: 24px;
+        }
+        
+        /* Cards */
+        .card-custom {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .card-custom:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.15);
+            transform: translateY(-5px);
+        }d-custom:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .card-header-gradient {
+            height: 8px;
+            border-radius: 16px 16px 0 0;
+            margin: -32px -32px 24px -32px;
+        }
+        
+        .badge-current {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        .badge-remote {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #3b82f6;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .skill-tag {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(168, 85, 247, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(168, 85, 247, 0.15);
+        }
+        
+        .cert-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            margin: -32px -32px 24px -32px;
+            opacity: 0.3;
+            position: relative;
+        }
+        
+        .cert-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(135deg, #9333ea80, #6366f180);
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -32px -32px 24px -32px;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 40px 0;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background: rgba(168, 85, 247, 0.2);
+            color: #7c3aed;
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .rotating-role {
+                font-size: 1.5rem;
+            }
+            
+            .hero-image {
+                width: 250px;
+                height: 250px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-circle">
+                    RA
+                    <span class="online-indicator"></span>
+                </div>
+                <div>
+                    <div class="fw-bold" style="color: #1e293b;">Rashmi Athukorala</div>
+                    <small style="color: #64748b;">Intern QA Engineer</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blogs">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2 ms-lg-3 mt-3 mt-lg-0">
+                    <a href="https://github.com/RashmiAthukorala" target="_blank" class="social-icon" title="GitHub">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/rashmi-ruwanthika-athukorala" target="_blank" class="social-icon" title="LinkedIn">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                        </svg>
+                    </a>
+                    <a href="/Rashmi_Athukorala_Resume.pdf" class="btn btn-gradient" title="Download Resume">
+                        <svg width="16" height="16" fill="currentColor" class="me-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="about" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <!-- Hero Image -->
+                    <div class="hero-image" style="position: relative;">
+    <!-- Your Photo -->
+    <img src="7.jpg" alt="Rashmi Athukorala" class="hero-photo" style="width: 100%; border-radius: 12px; object-fit: cover;">
+
+    <!-- Optional: Keep SVG effects if you want -->
+    <svg width="24" height="24" fill="#fbbf24" style="position: absolute; top: 10px; right: 10px;" viewBox="0 0 16 16">
+        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+    </svg>
+</div>
+
+
+                    <!-- Hero Content -->
+                    <div class="col-lg-7 order-lg-2">
+                        <div class="badge-available mb-3">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z"/>
+                            </svg>
+                            Available for opportunities
+                        </div>
+                        
+                        <h1 class="hero-title">
+                            Hi, I'm <span class="gradient-text">Rashmi Athukorala</span>
+                        </h1>
+                        
+                        <div class="rotating-role mb-4" id="rotatingRole">QA Engineer</div>
+                        
+                        <p class="lead mb-4" style="color: #64748b;">
+                            Passionate about ensuring software quality through innovative testing strategies. I combine analytical thinking with practical automation to deliver robust, reliable applications.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <small class="d-block mb-1" style="color: #64748b;">Location</small>
+                                    <div class="fw-semibold" style="color: #1e293b;">Polonnaruwa, Sri Lanka 🇱🇰</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <small class="d-block mb-1" style="color: #64748b;">Email</small>
+                                    <div class="fw-semibold small" style="color: #1e293b;">rashmiathukorala11@gmail.com</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#projects" class="btn btn-primary-custom">
+                                View Projects 
+                                <svg width="16" height="16" fill="currentColor" class="ms-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                </svg>
+                            </a>
+                            <a href="#contact" class="btn btn-outline-custom">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <div class="container">
+                <div class="d-flex align-items-center mb-5">
+                    <div class="section-icon">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v1.384l7.614 2.03a1.5 1.5 0 0 0 .772 0L16 5.884V4.5A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M0 12.5A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5V6.85L8.129 8.947a.5.5 0 0 1-.258 0L0 6.85v5.65z"/>
+                        </svg>
+                    </div>
+                    <h2 class="section-title mb-0">Experience</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-12">
+                        <div class="card-custom">
+                            <div class="card-header-gradient" style="background: linear-gradient(90deg, #10b981, #3b82f6);"></div>
+                            <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                                <div>
+                                    <h4 class="fw-bold mb-2">Trainee Quality Assurance Engineer</h4>
+                                    <p class="text-purple fw-semibold mb-1" style="color: #a855f7;">CSI DevTeam</p>
+                                    <small class="text-muted">Jul 2025 – Present • Badulla, Sri Lanka</small>
+                                </div>
+                                <span class="badge-current">Current</span>
+                            </div>
+                            <ul class="mb-0" style="color: #64748b;">
+                                <li class="mb-2">Collaborated with a 10-member Scrum team to ensure smooth project delivery</li>
+                                <li class="mb-2">Designed and executed test cases for frontend and backend validation</li>
+                                <li>Performed functional, integration, and regression testing to improve product quality</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <div class="card-custom">
+                            <div class="card-header-gradient" style="background: linear-gradient(90deg, #3b82f6, #9333ea);"></div>
+                            <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                                <div>
+                                    <h4 class="fw-bold mb-2">QA Tester</h4>
+                                    <p class="text-purple fw-semibold mb-1" style="color: #a855f7;">Soft Detroits</p>
+                                    <small class="text-muted">Jan 2025 – Present • Colombo (Remote)</small>
+                                </div>
+                                <span class="badge-remote">Remote</span>
+                            </div>
+                            <ul class="mb-0" style="color: #64748b;">
+                                <li class="mb-2">Performed manual and functional testing and reported defects to developers</li>
+                                <li>Ensured software met user requirements through detailed test execution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+<!-- Projects Section -->
+<section id="projects">
+    <div class="container">
+        <div class="d-flex align-items-center mb-5">
+            <div class="section-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M5.854 4.854a.5.5 0 1 0-.708-.708l-3.5 3.5a.5.5 0 0 0 0 .708l3.5 3.5a.5.5 0 0 0 .708-.708L2.707 8l3.147-3.146zm4.292 0a.5.5 0 0 1 .708-.708l3.5 3.5a.5.5 0 0 1 0 .708l-3.5 3.5a.5.5 0 0 1-.708-.708L13.293 8l-3.147-3.146z"/>
+                </svg>
+            </div>
+            <h2 class="section-title mb-0">Featured Projects</h2>
+        </div>
+
+        <div class="row g-4">
+            <!-- Project 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom">
+                    <div class="card-header-gradient" style="background: linear-gradient(90deg, #f97316, #ef4444);"></div>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Travel Management System</h4>
+                    <p class="mb-2 small fw-semibold" style="color: #7c3aed;">PHP, MySQL, HTML, CSS</p>
+                    <p class="mb-3" style="color: #64748b;">Developed booking, view and cancellation features for a travel reservation system with user-friendly interface.</p>
+                    <a href="#" class="text-decoration-none" style="color: #7c3aed; font-weight: 500;">
+                        View Project
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom">
+                    <div class="card-header-gradient" style="background: linear-gradient(90deg, #9333ea, #ec4899);"></div>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">EstateEase</h4>
+                    <p class="mb-2 small fw-semibold" style="color: #7c3aed;">PHP, MySQL, JS, HTML, CSS</p>
+                    <p class="mb-3" style="color: #64748b;">Innovative real estate platform with property bidding, maps, secure payments, and installment calculator.</p>
+                    <a href="https://github.com/vishmithSuranjaya/estateEase-Real-Estate-PHP" target="_blank" class="text-decoration-none" style="color: #7c3aed; font-weight: 500;">
+                        View Project
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom">
+                    <div class="card-header-gradient" style="background: linear-gradient(90deg, #3b82f6, #06b6d4);"></div>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Seagrass SriLanka</h4>
+                    <p class="mb-2 small fw-semibold" style="color: #7c3aed;">React, Django, PyTorch, PostgreSQL, Azure</p>
+                    <p class="mb-3" style="color: #64748b;">Built a React–Django platform with a PyTorch model for seagrass species recognition. Contributed to homepage and About Us page design.</p>
+                    <a href="https://seagrass-srilanka.vercel.app/" target="_blank" class="text-decoration-none" style="color: #7c3aed; font-weight: 500;">
+                        View Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title mb-5">Skills & Expertise</h2>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card-custom">
+                            <h4 class="fw-bold mb-4" style="color: #7c3aed;">
+                                <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                                    <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z"/>
+                                </svg>Technical Skills
+                            </h4>
+                            <div>
+                                <span class="skill-tag">Selenium</span>
+                                <span class="skill-tag">JUnit</span>
+                                <span class="skill-tag">JIRA</span>
+                                <span class="skill-tag">TestLink</span>
+                                <span class="skill-tag">Postman</span>
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">HTML</span>
+                                <span class="skill-tag">CSS</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Django</span>
+                                <span class="skill-tag">MySQL</span>
+                                <span class="skill-tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card-custom">
+                            <h4 class="fw-bold mb-4" style="color: #7c3aed;">
+                                <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                                    <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z"/>
+                                </svg>Soft Skills
+                            </h4>
+                            <div>
+                                <span class="skill-tag" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">Attention to detail</span>
+                                <span class="skill-tag" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">Curiosity</span>
+                                <span class="skill-tag" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">Analytical thinking</span>
+                                <span class="skill-tag" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">Communication</span>
+                                <span class="skill-tag" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">Teamwork</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications">
+            <div class="container">
+                <div class="d-flex align-items-center mb-5">
+                    <div class="section-icon">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68L9.669.864zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702 1.509.229z"/>
+                            <path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1 4 11.794z"/>
+                        </svg>
+                    </div>
+                    <h2 class="section-title mb-0">Certifications & Achievements</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card-custom position-relative" style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=500&h=200&fit=crop" alt="Selenium Certificate" class="cert-image">
+                            <div class="cert-overlay">
+                                <i class="bi bi-award-fill" style="font-size: 64px; color: white;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2" style="color: #1e293b;">Selenium Fundamentals</h4>
+                            <p class="fw-semibold mb-2" style="color: #7c3aed;">Alison</p>
+                            <small class="d-block mb-3" style="color: #64748b;">Score: 87 • Nov 7, 2025</small>
+                            <a href="https://alison.com/certification/check/b461941520" target="_blank" class="text-decoration-none" style="color: #7c3aed; font-weight: 500;">
+                                Verify Certificate 
+                                <svg width="16" height="16" fill="currentColor" class="ms-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                                    <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+                                    <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card-custom position-relative" style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=200&fit=crop" alt="IEEEXtreme Certificate" class="cert-image">
+                            <div class="cert-overlay" style="background: linear-gradient(135deg, #3b82f680, #06b6d480);">
+                                <i class="bi bi-code-slash" style="font-size: 64px; color: white;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2" style="color: #1e293b;">IEEEXtreme 18.0</h4>
+                            <p class="mb-3" style="color: #64748b;">Global programming competition participant</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert mt-4" style="background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 16px; color: #1e293b;">
+                    🎉 <span class="fw-semibold">Received appreciation</span> for contribution to UWU EXPO 2025 (July 2025)
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blogs">
+            <div class="container">
+                <div class="d-flex align-items-center mb-5">
+                    <div class="section-icon">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+                        </svg>
+                    </div>
+                    <h2 class="section-title mb-0">Latest Blog Posts</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card-custom">
+                            <div class="card-header-gradient" style="background: linear-gradient(90deg, #9333ea, #6366f1);"></div>
+                            <div class="d-flex gap-2 mb-3 small" style="color: #64748b;">
+                                <span>Oct 15, 2024</span>
+                                <span>•</span>
+                                <span>5 min read</span>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #1e293b;">Getting Started with Selenium WebDriver</h4>
+                            <p class="mb-3" style="color: #64748b;">Learn the fundamentals of Selenium WebDriver and how to write your first automated test case.</p>
+                            <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="text-decoration-none" style="color: #7c3aed; font-weight: 500;">
+                                Read More 
+                                <svg width="16" height="16" fill="currentColor" class="ms-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                                    <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+                                    <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card-custom">
+                            <div class="card-header-gradient" style="background: linear-gradient(90deg, #9333ea, #6366f1);"></div>
+                            <div class="d-flex gap-2 text-muted mb-3 small">
+                                <span>Sep 28, 2024</span>
+                                <span>•</span>
+                                <span>7 min read</span>
+                            </div>
+                            <h4 class="fw-bold mb-3">Best Practices in QA Testing</h4>
+                            <p class="text-white-50 mb-3">Explore essential QA testing practices that ensure software quality and reliability.</p>
+                            <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="text-decoration-none" style="color: #a855f7;">
+                                Read More <i class="bi bi-box-arrow-up-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card-custom">
+                            <div class="card-header-gradient" style="background: linear-gradient(90deg, #9333ea, #6366f1);"></div>
+                            <div class="d-flex gap-2 text-muted mb-3 small">
+                                <span>Sep 10, 2024</span>
+                                <span>•</span>
+                                <span>6 min read</span>
+                            </div>
+                            <h4 class="fw-bold mb-3">Introduction to API Testing with Postman</h4>
+                            <p class="text-white-50 mb-3">A comprehensive guide to API testing using Postman for beginners.</p>
+                            <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="text-decoration-none" style="color: #a855f7;">
+                                Read More <i class="bi bi-box-arrow-up-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="btn btn-primary-custom">
+                        View All Posts on Medium 
+                        <svg width="16" height="16" fill="currentColor" class="ms-2" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+                            <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+                            <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-4 fw-bold mb-3 gradient-text">Let's Connect!</h2>
+                    <p class="lead" style="color: #64748b;">Have a project in mind? Let's talk about it.</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-5">
+                        <div class="card-custom">
+                            <h4 class="fw-bold mb-4" style="color: #1e293b;">Get in Touch</h4>
+                            
+                            <a href="mailto:rashmiathukorala11@gmail.com" class="d-flex align-items-center gap-3 p-3 mb-3 rounded text-decoration-none" style="background: rgba(248, 250, 252, 0.8); border: 1px solid rgba(100, 116, 139, 0.2); transition: all 0.3s ease;">
+                                <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: linear-gradient(135deg, #9333ea, #6366f1); border-radius: 8px; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);">
+                                    <svg width="24" height="24" fill="white" viewBox="0 0 16 16">
+                                        <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <small class="d-block" style="color: #64748b;">Email</small>
+                                    <div class="fw-semibold" style="color: #1e293b;">rashmiathukorala11@gmail.com</div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/rashmi-ruwanthika-athukorala" target="_blank" class="d-flex align-items-center gap-3 p-3 mb-3 rounded text-decoration-none" style="background: rgba(248, 250, 252, 0.8); border: 1px solid rgba(100, 116, 139, 0.2); transition: all 0.3s ease;">
+                                <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0077B5, #00A0DC); border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 119, 181, 0.3);">
+                                    <svg width="24" height="24" fill="white" viewBox="0 0 16 16">
+                                        <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <small class="d-block" style="color: #64748b;">LinkedIn</small>
+                                    <div class="fw-semibold" style="color: #1e293b;">Rashmi Ruwanthika Athukorala</div>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/RashmiAthukorala" target="_blank" class="d-flex align-items-center gap-3 p-3 mb-3 rounded text-decoration-none" style="background: rgba(248, 250, 252, 0.8); border: 1px solid rgba(100, 116, 139, 0.2); transition: all 0.3s ease;">
+                                <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: linear-gradient(135deg, #333, #000); border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
+                                    <svg width="24" height="24" fill="white" viewBox="0 0 16 16">
+                                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <small class="d-block" style="color: #64748b;">GitHub</small>
+                                    <div class="fw-semibold" style="color: #1e293b;">RashmiAthukorala</div>
+                                </div>
+                            </a>
+
+                            <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="d-flex align-items-center gap-3 p-3 rounded text-decoration-none" style="background: rgba(248, 250, 252, 0.8); border: 1px solid rgba(100, 116, 139, 0.2); transition: all 0.3s ease;">
+                                <div class="d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: linear-gradient(135deg, #00AB6C, #14C38E); border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 171, 108, 0.3);">
+                                    <svg width="24" height="24" fill="white" viewBox="0 0 16 16">
+                                        <path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8zm4.95 0c0 2.34-1.01 4.236-2.256 4.236-1.246 0-2.256-1.897-2.256-4.236 0-2.34 1.01-4.236 2.256-4.236 1.246 0 2.256 1.897 2.256 4.236zM16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <small class="d-block" style="color: #64748b;">Medium</small>
+                                    <div class="fw-semibold" style="color: #1e293b;">Rashmi Ruwanthika Athukorala</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card-custom position-relative overflow-hidden" style="background: linear-gradient(135deg, #9333ea, #6366f1);">
+                            <div style="position: absolute; top: 0; right: 0; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; filter: blur(60px);"></div>
+                            <div style="position: absolute; bottom: 0; left: 0; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; filter: blur(60px);"></div>
+                            
+                            <div style="position: relative; z-index: 1;">
+                                <h4 class="fw-bold mb-3">Quick Message</h4>
+                                <p class="mb-4" style="color: rgba(255, 255, 255, 0.8);">Send me a message and I'll get back to you soon!</p>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium">Name</label>
+                                    <input type="text" class="form-control" placeholder="Your name" style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: white; backdrop-filter: blur(10px);">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium">Email</label>
+                                    <input type="email" class="form-control" placeholder="your@email.com" style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: white; backdrop-filter: blur(10px);">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium">Message</label>
+                                    <textarea class="form-control" rows="4" placeholder="Your message..." style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: white; backdrop-filter: blur(10px);"></textarea>
+                                </div>
+                                <button class="btn w-100 fw-semibold" style="background: white; color: #9333ea;" onclick="alert('This is a demo form. Connect your backend to make it functional!')">
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0" style="color: #64748b;">© 2024 Rashmi Athukorala. All rights reserved.</p>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://github.com/RashmiAthukorala" target="_blank" class="social-icon" title="GitHub">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rashmi-ruwanthika-athukorala" target="_blank" class="social-icon" title="LinkedIn">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                            </svg>
+                        </a>
+                        <a href="mailto:rashmiathukorala11@gmail.com" class="social-icon" title="Email">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                            </svg>
+                        </a>
+                        <a href="https://medium.com/@rashmiathukorala11" target="_blank" class="social-icon" title="Medium">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8zm4.95 0c0 2.34-1.01 4.236-2.256 4.236-1.246 0-2.256-1.897-2.256-4.236 0-2.34 1.01-4.236 2.256-4.236 1.246 0 2.256 1.897 2.256 4.236zM16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-0" style="color: #64748b;">Built with ❤️ by a QA Enthusiast</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Rotating role text
+        const roles = ['QA Engineer', 'Test Automation Expert', 'Quality Advocate', 'Bug Hunter'];
+        let currentRoleIndex = 0;
+        const roleElement = document.getElementById('rotatingRole');
+
+        function rotateRole() {
+            roleElement.style.opacity = '0';
+            setTimeout(() => {
+                currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+                roleElement.textContent = roles[currentRoleIndex];
+                roleElement.style.opacity = '1';
+            }, 300);
+        }
+
+        setInterval(rotateRole, 2500);
+
+        // Generate floating particles
+        const bgAnimation = document.querySelector('.bg-animation');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+            bgAnimation.appendChild(particle);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effect to contact links
+        document.querySelectorAll('.d-flex.align-items-center.gap-3.p-3').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(168, 85, 247, 0.2)';
+                this.style.borderColor = 'rgba(168, 85, 247, 0.4)';
+            });
+            link.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(30, 41, 59, 0.5)';
+                this.style.borderColor = 'rgba(100, 116, 139, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>
+
+                    
